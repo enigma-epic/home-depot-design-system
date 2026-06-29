@@ -1,7 +1,7 @@
 /**
  * EventCard — workshop/event card used on the Events page.
- * Layout: image banner with category + price badges, title, description,
- * a date row (calendar icon), a location row (pin icon), and a Register CTA.
+ * Layout: image, category + price badges, title, description, a date row
+ * (calendar icon), a location row (pin icon), and a Register CTA.
  */
 import { Badge } from "./Badge";
 import { Button } from "./Button";
@@ -17,8 +17,9 @@ export interface EventCardProps {
   /** Human-readable date/time, e.g. "Sat, Jul 12 · 10:00 AM". */
   date: string;
   location: string;
-  /** 0–5 — selects one of the decorative banner gradients. */
-  accentIndex?: number;
+  /** Optional image; falls back to a neutral placeholder when omitted. */
+  imageSrc?: string;
+  imageAlt?: string;
   onRegister?: () => void;
 }
 
@@ -29,25 +30,25 @@ export function EventCard({
   price,
   date,
   location,
-  accentIndex = 0,
+  imageSrc,
+  imageAlt,
   onRegister,
 }: EventCardProps) {
-  const isFree = price.trim().toLowerCase() === "free";
-  const variant = `hd-eventcard__image--${((accentIndex % 6) + 6) % 6}`;
-
   return (
     <article className="hd-eventcard">
-      <div className={`hd-eventcard__image ${variant}`} aria-hidden="true">
-        <span className="hd-eventcard__image-label">{category}</span>
-      </div>
+      {imageSrc ? (
+        <img className="hd-eventcard__image" src={imageSrc} alt={imageAlt ?? ""} />
+      ) : (
+        <div className="hd-eventcard__image" aria-hidden="true" />
+      )}
 
       <div className="hd-eventcard__body">
         <div className="hd-eventcard__badges">
-          <Badge status="neutral">{category}</Badge>
-          <Badge status={isFree ? "instock" : "new"}>{price}</Badge>
+          <Badge status="new">{category}</Badge>
+          <Badge status="instock">{price}</Badge>
         </div>
 
-        <h3 className="hd-eventcard__title text-heading">{title}</h3>
+        <h3 className="hd-eventcard__title">{title}</h3>
         <p className="hd-eventcard__description">{description}</p>
 
         <dl className="hd-eventcard__meta">

@@ -1,4 +1,4 @@
-/** Sample workshop data for the Events page. */
+/** Sample workshop data for the Events page (matches the Figma design). */
 
 export type EventCategory =
   | "Kids Workshop"
@@ -28,63 +28,63 @@ export const EVENT_FILTERS: Array<"All" | EventCategory> = [
 
 export const EVENTS: WorkshopEvent[] = [
   {
-    id: "build-a-birdhouse",
-    title: "Build-a-Birdhouse Kids Workshop",
+    id: "build-a-wooden-birdhouse",
+    title: "Build a Wooden Birdhouse",
     description:
-      "A free hands-on session where kids assemble and paint their own wooden birdhouse with help from our associates.",
+      "A hands-on family workshop where kids build and paint their own birdhouse.",
     category: "Kids Workshop",
     price: "Free",
     date: "Sat, Jul 12 · 10:00 AM",
-    location: "Garden Center · Building 4",
+    location: "The Home Depot · Lincoln Park",
   },
   {
-    id: "tile-a-backsplash",
-    title: "Tile a Kitchen Backsplash",
+    id: "tile-installation-101",
+    title: "Tile Installation 101",
     description:
-      "Learn layout, spacing, cutting, and grouting techniques to install a professional-looking tile backsplash at home.",
+      "Learn to measure, cut, and set tile for a backsplash or small floor project.",
     category: "DIY Basics",
-    price: "$25",
+    price: "Free",
     date: "Sun, Jul 13 · 1:00 PM",
-    location: "Aisle 12 · Flooring",
+    location: "The Home Depot · Lincoln Park",
   },
   {
-    id: "power-tool-safety",
-    title: "Power Tool Safety & Setup",
+    id: "power-drill-and-driver-basics",
+    title: "Power Drill & Driver Basics",
     description:
-      "Get comfortable with drills, circular saws, and sanders. Covers blade changes, safe handling, and maintenance.",
+      "Get comfortable with drills, bits, and drivers in this beginner-friendly class.",
     category: "Power Tools",
     price: "Free",
     date: "Wed, Jul 16 · 6:00 PM",
-    location: "Tool Rental Counter",
+    location: "The Home Depot · Lincoln Park",
   },
   {
-    id: "raised-garden-beds",
-    title: "Build Raised Garden Beds",
+    id: "container-gardening",
+    title: "Container Gardening",
     description:
-      "Plan, cut, and assemble a cedar raised bed, then learn soil prep and planting basics for a productive season.",
+      "Plant a take-home container garden and learn seasonal care tips.",
     category: "Garden",
-    price: "$25",
-    date: "Sat, Jul 19 · 9:30 AM",
-    location: "Garden Center · Building 4",
-  },
-  {
-    id: "pro-estimating",
-    title: "Pro Estimating & Takeoffs",
-    description:
-      "A Pro-focused session on accurate material takeoffs, bulk ordering, and using the Pro Desk to save on big jobs.",
-    category: "Pro",
     price: "Free",
-    date: "Tue, Jul 22 · 7:00 AM",
-    location: "Pro Desk · Front of Store",
+    date: "Sat, Jul 19 · 11:00 AM",
+    location: "The Home Depot · Lincoln Park",
   },
   {
-    id: "smart-home-lighting",
-    title: "Smart Home Lighting 101",
+    id: "estimating-and-bidding-for-pros",
+    title: "Estimating & Bidding for Pros",
     description:
-      "Install smart switches and bulbs, set up scenes, and wire a dimmer safely. Bring questions about your setup.",
-    category: "DIY Basics",
+      "A pro-focused session on accurate estimates and winning more bids.",
+    category: "Pro",
     price: "$25",
-    date: "Thu, Jul 24 · 6:30 PM",
-    location: "Aisle 7 · Electrical",
+    date: "Thu, Jul 24 · 8:00 AM",
+    location: "The Home Depot · Lincoln Park",
+  },
+  {
+    id: "smart-home-starter-setup",
+    title: "Smart Home Starter Setup",
+    description:
+      "Install and connect smart plugs, bulbs, and a video doorbell.",
+    category: "DIY Basics",
+    price: "Free",
+    date: "Sat, Jul 26 · 2:00 PM",
+    location: "The Home Depot · Lincoln Park",
   },
 ];

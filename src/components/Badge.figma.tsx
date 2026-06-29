@@ -4,8 +4,10 @@
  * SCAFFOLD ONLY — do not publish until the workspace is on an Org/Enterprise
  * plan with a Dev/Full seat (`npx figma connect publish`).
  *
- * TODO: replace the `node-id` placeholder with the real Badge node id and
- * confirm the "Status" / "Label" property names match the Figma component.
+ * The Badge has no standalone instance on the Events Page (badges are nested
+ * inside Event Cards), so set the node-id to the Badge *component* node from the
+ * Components page (via `get_metadata`) before publishing, and confirm the
+ * "Status" / "Label" property names match the Figma component.
  */
 import figma from "@figma/code-connect";
 import { Badge } from "./Badge";

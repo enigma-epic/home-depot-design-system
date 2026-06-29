@@ -1,69 +1,66 @@
 .hd-page {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
   background-color: var(--color-bg-page);
 }
 
 /* ---- Hero (orange-tint band) -------------------------------------------- */
 .hd-hero {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4xl) var(--space-xl);
   background-color: var(--color-primary-subtle);
-  border-bottom: 1px solid var(--color-border-default);
 }
 
-.hd-hero__inner {
+.hd-hero__content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-lg);
   max-width: 760px;
-  padding-block: var(--space-4xl);
+  text-align: center;
 }
 
 .hd-hero__title {
+  font-size: 90px;
+  line-height: normal;
+  font-weight: 700;
   color: var(--color-text-primary);
 }
 
 .hd-hero__subtitle {
-  font-size: var(--font-size-heading);
+  font-size: 22px;
   line-height: 26px;
   font-weight: var(--font-weight-body);
   color: var(--color-text-secondary);
 }
 
 /* ---- Upcoming workshops section ----------------------------------------- */
-.hd-section {
-  padding-block: var(--space-3xl);
+.hd-workshops {
+  padding: var(--space-3xl) var(--space-4xl);
+  background-color: var(--color-bg-page);
 }
 
-.hd-section__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-lg);
-  margin-bottom: var(--space-lg);
-}
-
-.hd-section__head h2 {
+.hd-workshops__heading {
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-title);
+  font-weight: var(--font-weight-title);
   color: var(--color-text-primary);
-}
-
-.hd-section__subtitle {
-  font-size: var(--font-size-body);
-  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xl);
 }
 
 .hd-filters {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-  margin-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
 }
 
 .hd-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-xl);
+  grid-template-columns: repeat(3, 340px);
+  gap: var(--space-lg);
+  justify-content: start;
 }
 
 .hd-empty {
@@ -71,49 +68,55 @@
   text-align: center;
   color: var(--color-text-secondary);
   border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background-color: var(--color-bg-surface);
 }
 
 /* ---- Orange CTA band ---------------------------------------------------- */
 .hd-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-4xl);
   background-color: var(--color-primary-default);
   color: var(--color-text-on-primary);
-}
-
-.hd-cta__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xl);
-  padding-block: var(--space-3xl);
+  text-align: center;
 }
 
 .hd-cta__title {
+  max-width: 620px;
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-title);
+  font-weight: var(--font-weight-title);
   color: var(--color-text-on-primary);
 }
 
 .hd-cta__subtitle {
-  margin-top: var(--space-xs);
-  color: rgba(255, 255, 255, 0.92);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-body);
+  max-width: 510px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-on-primary);
 }
 
 /* ---- Responsive --------------------------------------------------------- */
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .hd-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
-  .hd-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 760px) {
+  .hd-hero__title {
+    font-size: 56px;
   }
-  .hd-cta__inner {
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
+  .hd-workshops {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+  .hd-cta {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+  .hd-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

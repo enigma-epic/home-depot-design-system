@@ -11,26 +11,28 @@ interface FooterColumn {
 const COLUMNS: FooterColumn[] = [
   {
     title: "Customer Service",
-    links: ["Contact Us", "Order Status", "Returns & Exchanges", "Shipping & Delivery"],
+    links: ["Order Status", "Returns", "Shipping & Delivery", "FAQs"],
   },
   {
-    title: "Stores",
-    links: ["Find a Store", "Tool & Truck Rental", "Garden Center", "Pro Desk"],
-  },
-  {
-    title: "DIY & Workshops",
-    links: ["Workshops & Events", "Project Guides", "How-To Videos", "Buying Guides"],
+    title: "Resources",
+    links: ["Installation Services", "Project Calculators", "Gift Cards", "Credit Center"],
   },
   {
     title: "About Us",
-    links: ["Careers", "Corporate Information", "Newsroom", "Sustainability"],
+    links: ["Careers", "Newsroom", "Investor Relations", "Corporate Info"],
+  },
+  {
+    title: "Connect",
+    links: ["Store Finder", "Pro Xtra", "Mobile App", "Subscriptions"],
   },
 ];
+
+const LEGAL = ["Privacy", "Terms", "CA Privacy Rights"];
 
 export function Footer() {
   return (
     <footer className="hd-footer">
-      <div className="container hd-footer__inner">
+      <div className="hd-footer__columns">
         {COLUMNS.map((column) => (
           <nav className="hd-footer__col" key={column.title} aria-label={column.title}>
             <h2 className="hd-footer__heading">{column.title}</h2>
@@ -48,14 +50,14 @@ export function Footer() {
       </div>
 
       <div className="hd-footer__bar">
-        <div className="container hd-footer__bar-inner">
-          <span>© 2026 The Home Depot. All Rights Reserved.</span>
-          <span className="hd-footer__bar-links">
-            <a href="#">Privacy &amp; Security</a>
-            <a href="#">Terms</a>
-            <a href="#">Accessibility</a>
-          </span>
-        </div>
+        <span>© 2026 The Home Depot. All Rights Reserved.</span>
+        <span className="hd-footer__legal">
+          {LEGAL.map((item) => (
+            <a key={item} href="#">
+              {item}
+            </a>
+          ))}
+        </span>
       </div>
     </footer>
   );

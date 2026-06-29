@@ -38,6 +38,9 @@
   --color-disabled-bg: #efefef;
   --color-disabled-text: #999999;
 
+  /* Neutral surface used for image placeholders (Figma `gray/100`). */
+  --color-gray-100: #efefef;
+
   /* ---- Spacing scale (px) ----------------------------------------------- */
   --space-xs: 4px;
   --space-sm: 8px;
@@ -55,7 +58,8 @@
   --radius-full: 999px;
 
   /* ---- Typography · family ---------------------------------------------- */
-  --font-family-base: "Helvetica Neue", Inter, Arial, system-ui, sans-serif;
+  /* Figma design system uses Inter; web font is loaded in index.html. */
+  --font-family-base: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
 
   /* ---- Typography · text styles (size / line-height / weight) ----------- */
   --font-size-display: 40px;

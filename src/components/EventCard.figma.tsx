@@ -4,15 +4,16 @@
  * SCAFFOLD ONLY — do not publish until the workspace is on an Org/Enterprise
  * plan with a Dev/Full seat (`npx figma connect publish`).
  *
- * TODO: replace the `node-id` placeholder with the real EventCard node id and
- * confirm the property names below match the Figma component.
+ * The node-id below points at an Event Card instance on the Events Page. Before
+ * publishing, repoint it to the Event Card *component* node and confirm the
+ * property names below match the Figma component.
  */
 import figma from "@figma/code-connect";
 import { EventCard } from "./EventCard";
 
 figma.connect(
   EventCard,
-  "<FIGMA_FILE>?node-id=0-0", // TODO: real EventCard node id
+  "<FIGMA_FILE>?node-id=19-51", // Events Page Event Card instance (repoint to component master)
   {
     props: {
       title: figma.string("Title"),

@@ -4,16 +4,16 @@
  * SCAFFOLD ONLY — do not publish until the workspace is on an Org/Enterprise
  * plan with a Dev/Full seat (`npx figma connect publish`).
  *
- * TODO: replace the `node-id` placeholder below with the real Button node id
- * (find it via `get_metadata` on the Components page) and confirm the Figma
- * property names ("Variant", "State", "Block", "Label") match the component.
+ * The node-id below points at a Button instance on the Events Page. Before
+ * publishing, repoint it to the Button *component* node on the Components page
+ * (via `get_metadata`) and confirm the property names below match the component.
  */
 import figma from "@figma/code-connect";
 import { Button } from "./Button";
 
 figma.connect(
   Button,
-  "<FIGMA_FILE>?node-id=0-0", // TODO: real Button node id
+  "<FIGMA_FILE>?node-id=18-41", // Events Page Button instance (repoint to component master)
   {
     props: {
       variant: figma.enum("Variant", {

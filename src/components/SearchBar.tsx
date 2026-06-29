@@ -1,6 +1,7 @@
 /**
- * SearchBar — search field paired with an orange submit button (magnifier).
- * Renders as a `<form role="search">`; calls `onSearch` with the query on submit.
+ * SearchBar — search field with a leading magnifier and a trailing orange
+ * submit button. Renders as a `<form role="search">`; calls `onSearch` with the
+ * query on submit.
  */
 import { useId } from "react";
 import type { FormHTMLAttributes } from "react";
@@ -42,16 +43,19 @@ export function SearchBar({
       <label htmlFor={id} className="visually-hidden">
         {label}
       </label>
-      <input
-        id={id}
-        name="q"
-        type="search"
-        className="hd-searchbar__field"
-        placeholder={placeholder}
-        defaultValue={defaultValue}
-      />
+      <div className="hd-searchbar__field-area">
+        <SearchIcon size={20} className="hd-searchbar__field-icon" />
+        <input
+          id={id}
+          name="q"
+          type="search"
+          className="hd-searchbar__field"
+          placeholder={placeholder}
+          defaultValue={defaultValue}
+        />
+      </div>
       <button type="submit" className="hd-searchbar__button" aria-label="Search">
-        <SearchIcon size={20} />
+        <SearchIcon size={22} />
       </button>
     </form>
   );

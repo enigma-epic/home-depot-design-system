@@ -9,10 +9,10 @@ recreation of the **Events — Desktop** page (DIY Workshops & Events).
 - **Tokens:** CSS variable names mirror Figma's WEB code syntax 1:1
   (`--color-primary-default`, `--space-lg`, `--radius-md`, …)
 
-> **Source of truth:** [Home Depot — Design System](https://www.figma.com/design/2BX7J2KGWBFoHFUao8g4SN)
-> (fileKey `2BX7J2KGWBFoHFUao8g4SN`). Token values were taken from the design
-> spec; component CSS references the tokens so a future re-sync only touches
-> [`src/styles/tokens.css`](src/styles/tokens.css).
+> **Source of truth:** [Home Depot — Design System › Events Page](https://www.figma.com/design/2BX7J2KGWBFoHFUao8g4SN?node-id=18-3)
+> (fileKey `2BX7J2KGWBFoHFUao8g4SN`, frame `18:3`). Token values are pulled from
+> the Figma variables; component CSS references the tokens, so a future re-sync
+> only touches [`src/styles/tokens.css`](src/styles/tokens.css).
 
 ---
 
@@ -114,9 +114,11 @@ or radii in component CSS.
 
 ### Typography
 
-Font: `"Helvetica Neue", Inter, Arial, …`. Each Figma text style is exposed as
+Font: **Inter** (loaded from Google Fonts in `index.html`), with
+`"Helvetica Neue"`/Arial fallbacks. Each Figma text style is exposed as
 `--font-size-*` / `--line-height-*` / `--font-weight-*` tokens plus a `.text-*`
-helper class.
+helper class. (The Events hero title "Events" is a page-specific one-off at
+Inter Bold 90px.)
 
 | Style   | Size / Line / Weight | Helper          |
 | ------- | -------------------- | --------------- |
@@ -142,12 +144,13 @@ Org/Enterprise Figma plan**; this workspace is on Professional, so
 - `@figma/code-connect` is installed as a dev dependency.
 - The Code Connect files are excluded from the app build (`tsconfig.app.json`).
 
-Each mapping currently uses a **placeholder `node-id=0-0`** because the source
-Figma file did not yet contain published component nodes. Before publishing:
+The Button, FilterChip, and EventCard mappings point at their **instance
+node-ids on the Events Page** (`18:41`, `19:38`, `19:51`); Badge has no
+standalone instance there. Before publishing:
 
 1. Upgrade to an Org/Enterprise plan and assign a Dev/Full seat.
-2. Run `get_metadata` on the **Components** page to get the real node ids and
-   replace each `node-id` placeholder (and confirm the Figma property names).
+2. Run `get_metadata` on the **Components** page and repoint each
+   `figma.connect()` URL to the component-master node (and confirm property names).
 3. Publish:
    ```bash
    npx figma connect publish
@@ -170,4 +173,5 @@ project subpath. Enable it under **Settings → Pages → Source: GitHub Actions
   hidden label and the form uses `role="search"`.
 - Icon-only controls expose `aria-label`s; decorative icons are `aria-hidden`.
 - Buttons use real `<button>` elements; filter chips set `aria-pressed`.
-- Star ratings and card banners expose accessible names.
+- Decorative card images are hidden from assistive tech; meta rows label their
+  date/location icons, and `ProductCard` star ratings expose an accessible name.
