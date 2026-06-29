@@ -1,0 +1,35 @@
+.hd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 2px var(--space-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-label);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hd-badge--sale {
+  background-color: var(--color-sale-bg);
+  color: var(--color-sale-text);
+}
+
+.hd-badge--new {
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary-pressed);
+}
+
+.hd-badge--instock {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.hd-badge--neutral {
+  background-color: var(--color-bg-page);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border-default);
+}

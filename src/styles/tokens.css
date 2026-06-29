@@ -1,0 +1,132 @@
+/**
+ * Design tokens — Home Depot Design System
+ * --------------------------------------------------------------------------
+ * CSS custom properties mirror the Figma variables 1:1 using Figma's WEB code
+ * syntax (e.g. `--color-primary-default`, `--space-lg`, `--radius-md`).
+ * These are the single source of truth for color, spacing, radius and type.
+ * Components must reference these tokens — never hard-coded literals.
+ */
+
+:root {
+  /* ---- Color · Primary (Home Depot orange) ------------------------------ */
+  --color-primary-default: #f96302;
+  --color-primary-hover: #e25602;
+  --color-primary-pressed: #c24a02;
+  --color-primary-subtle: #fff1e8;
+
+  /* ---- Color · Surfaces & background ------------------------------------ */
+  --color-bg-page: #f7f7f7;
+  --color-bg-surface: #ffffff;
+
+  /* ---- Color · Borders -------------------------------------------------- */
+  --color-border-default: #e0e0e0;
+  --color-border-strong: #cccccc;
+
+  /* ---- Color · Text ----------------------------------------------------- */
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #767676;
+  --color-text-on-primary: #ffffff;
+
+  /* ---- Color · Status --------------------------------------------------- */
+  --color-success-bg: #e3f4e8;
+  --color-success-text: #1b5e20;
+  --color-sale-bg: #fde7e7;
+  --color-sale-text: #c62828;
+
+  /* ---- Color · Misc ----------------------------------------------------- */
+  --color-rating-star: #f5a623;
+  --color-disabled-bg: #efefef;
+  --color-disabled-text: #999999;
+
+  /* ---- Spacing scale (px) ----------------------------------------------- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+
+  /* ---- Corner radius ---------------------------------------------------- */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+
+  /* ---- Typography · family ---------------------------------------------- */
+  --font-family-base: "Helvetica Neue", Inter, Arial, system-ui, sans-serif;
+
+  /* ---- Typography · text styles (size / line-height / weight) ----------- */
+  --font-size-display: 40px;
+  --line-height-display: 46px;
+  --font-weight-display: 700;
+
+  --font-size-title: 24px;
+  --line-height-title: 30px;
+  --font-weight-title: 600;
+
+  --font-size-heading: 18px;
+  --line-height-heading: 24px;
+  --font-weight-heading: 600;
+
+  --font-size-price: 20px;
+  --line-height-price: 24px;
+  --font-weight-price: 700;
+
+  --font-size-body: 14px;
+  --line-height-body: 20px;
+  --font-weight-body: 400;
+
+  --font-size-label: 14px;
+  --line-height-label: 16px;
+  --font-weight-label: 600;
+
+  --font-size-caption: 12px;
+  --line-height-caption: 16px;
+  --font-weight-caption: 400;
+
+  /* ---- Elevation (derived; not a Figma variable) ------------------------ */
+  --shadow-card: 0 1px 2px rgba(26, 26, 26, 0.06), 0 1px 3px rgba(26, 26, 26, 0.08);
+  --shadow-card-hover: 0 4px 12px rgba(26, 26, 26, 0.12);
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --layout-max-width: 1280px;
+}
+
+/* Reusable Figma text-style helpers ------------------------------------- */
+.text-display {
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+  font-weight: var(--font-weight-display);
+}
+.text-title {
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-title);
+  font-weight: var(--font-weight-title);
+}
+.text-heading {
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-heading);
+  font-weight: var(--font-weight-heading);
+}
+.text-price {
+  font-size: var(--font-size-price);
+  line-height: var(--line-height-price);
+  font-weight: var(--font-weight-price);
+}
+.text-body {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-body);
+}
+.text-label {
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  font-weight: var(--font-weight-label);
+}
+.text-caption {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-caption);
+}

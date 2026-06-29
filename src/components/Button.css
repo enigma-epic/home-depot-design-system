@@ -1,0 +1,60 @@
+.hd-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-xl);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  font-weight: var(--font-weight-label);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.hd-button--block {
+  width: 100%;
+}
+
+/* Primary — orange CTA */
+.hd-button--primary {
+  background-color: var(--color-primary-default);
+  color: var(--color-text-on-primary);
+}
+.hd-button--primary:hover,
+.hd-button--primary.is-hover {
+  background-color: var(--color-primary-hover);
+}
+.hd-button--primary:active {
+  background-color: var(--color-primary-pressed);
+}
+
+/* Secondary — outline */
+.hd-button--secondary {
+  background-color: var(--color-bg-surface);
+  color: var(--color-primary-default);
+  border-color: var(--color-primary-default);
+}
+.hd-button--secondary:hover,
+.hd-button--secondary.is-hover {
+  background-color: var(--color-primary-subtle);
+}
+.hd-button--secondary:active {
+  background-color: var(--color-primary-subtle);
+  border-color: var(--color-primary-pressed);
+  color: var(--color-primary-pressed);
+}
+
+/* Disabled */
+.hd-button:disabled {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: transparent;
+  cursor: not-allowed;
+}

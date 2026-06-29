@@ -1,0 +1,119 @@
+.hd-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-bg-page);
+}
+
+/* ---- Hero (orange-tint band) -------------------------------------------- */
+.hd-hero {
+  background-color: var(--color-primary-subtle);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.hd-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  max-width: 760px;
+  padding-block: var(--space-4xl);
+}
+
+.hd-hero__title {
+  color: var(--color-text-primary);
+}
+
+.hd-hero__subtitle {
+  font-size: var(--font-size-heading);
+  line-height: 26px;
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-secondary);
+}
+
+/* ---- Upcoming workshops section ----------------------------------------- */
+.hd-section {
+  padding-block: var(--space-3xl);
+}
+
+.hd-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.hd-section__head h2 {
+  color: var(--color-text-primary);
+}
+
+.hd-section__subtitle {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+}
+
+.hd-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-2xl);
+}
+
+.hd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+.hd-empty {
+  padding: var(--space-3xl);
+  text-align: center;
+  color: var(--color-text-secondary);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-surface);
+}
+
+/* ---- Orange CTA band ---------------------------------------------------- */
+.hd-cta {
+  background-color: var(--color-primary-default);
+  color: var(--color-text-on-primary);
+}
+
+.hd-cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding-block: var(--space-3xl);
+}
+
+.hd-cta__title {
+  color: var(--color-text-on-primary);
+}
+
+.hd-cta__subtitle {
+  margin-top: var(--space-xs);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+/* ---- Responsive --------------------------------------------------------- */
+@media (max-width: 960px) {
+  .hd-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hd-grid {
+    grid-template-columns: 1fr;
+  }
+  .hd-cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+}

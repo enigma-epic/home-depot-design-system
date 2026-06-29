@@ -1,0 +1,53 @@
+.hd-searchbar {
+  display: flex;
+  width: 100%;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.hd-searchbar:focus-within {
+  border-color: var(--color-primary-default);
+  box-shadow: 0 0 0 3px var(--color-primary-subtle);
+}
+
+.hd-searchbar__field {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: var(--space-md) var(--space-lg);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-primary);
+}
+
+.hd-searchbar__field::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.hd-searchbar__field:focus {
+  outline: none;
+}
+
+.hd-searchbar__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  padding-inline: var(--space-lg);
+  background-color: var(--color-primary-default);
+  color: var(--color-text-on-primary);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.hd-searchbar__button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.hd-searchbar__button:active {
+  background-color: var(--color-primary-pressed);
+}
